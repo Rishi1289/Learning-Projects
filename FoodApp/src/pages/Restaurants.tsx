@@ -1,12 +1,1 @@
-import PopularRestr from "../Home/PopularRestr";
-
-
-const Restaurants = () => {
-  return (
-    <div className="RestaurantList">
-      <PopularRestr/>
-    </div>
-  )
-}
-
-export default Restaurants
+import PopularRestr from "../Home/PopularRestr";export default function Restaurants(){return <div className="RestaurantList"><PopularRestr/></div>}

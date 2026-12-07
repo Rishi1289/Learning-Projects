@@ -1,72 +1,9 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-
-const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const navigate = useNavigate();
-
-  const submitLogin = (e) => {
-    e.preventDefault();
-    console.log("Email is", email);
-    console.log("Password is", password);
-
-    const stored = localStorage.getItem("User");
-    const getDetails = stored ? JSON.parse(stored) : [];
-
-    // Ensure it's an array
-    const users = Array.isArray(getDetails) ? getDetails : [getDetails];
-
-    const matchedUser = users.find(
-      (u) => u.email === email && u.password === password
-    );
-
-    if (matchedUser) {
-      alert("Login Successfully");
-      navigate("/Home");
-    } else {
-      alert("Password or Email is Incorrect");
-    }
-  };
-
-  return (
-    <div className="loginpage">
-      <div className="loginbox">
-        <h1>Foodit Login</h1>
-
-        <form onSubmit={submitLogin}>
-          <div className="InputGroup">
-            <label htmlFor="email">Email/Contact</label>
-            <input
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              type="email"
-              id="email"
-              placeholder="Enter your email"
-            />
-          </div>
-
-          <div className="InputGroup">
-            <label htmlFor="password">Password</label>
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              id="password"
-              placeholder="Enter your password"
-            />
-          </div>
-
-          <div className="bottom">
-            <button type="submit">Login</button>
-            <p>
-              Don't have an account? <Link to="/Register">Register/Sign up</Link>
-            </p>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-};
-
-export default Login;
+import {useState} from "react";import type {FormEvent} from "react";import {Link,useLocation,useNavigate} from "react-router-dom";import {useAuth} from "../context/AuthContext";
+export default function Login(){
+ const[email,setEmail]=useState("");const[password,setPassword]=useState("");const[error,setError]=useState("");const[busy,setBusy]=useState(false);const{login}=useAuth();const navigate=useNavigate();const location=useLocation();
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setError("");setBusy(true);try{await login(email,password);navigate(location.state?.from?.pathname||"/Home",{replace:true});}catch(err){setError(err instanceof Error?err.message:"Login failed");}finally{setBusy(false);}}
+ return <div className="loginpage"><div className="loginbox"><h1>FoodIt Login</h1><p className="login-subtitle">Welcome back.</p><form onSubmit={submit}>
+ <div className="InputGroup"><label htmlFor="email">Email</label><input id="email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></div>
+ <div className="InputGroup"><label htmlFor="password">Password</label><input id="password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)}/></div>
+ {error&&<p className="form-message error">{error}</p>}<div className="bottom"><button disabled={busy}>{busy?"Signing in…":"Login"}</button><p>New? <Link to="/Register">Register</Link></p></div></form></div></div>;
+}

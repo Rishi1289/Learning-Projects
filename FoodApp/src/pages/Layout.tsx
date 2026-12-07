@@ -1,18 +1,2 @@
-
-import Navbar from '../Components.tsx/navbar';
-import { Outlet } from 'react-router-dom';
-import Footer from '../Components.tsx/footer';
-
-const Layout = () => {
-  return (
-    <div className="Layout">
-      <Navbar/>
-       <main className="main">
-       <Outlet/>
-       </main>  
-       <Footer/>
-    </div>
-  )
-}
-
-export default Layout
+import {Outlet} from "react-router-dom";import Navbar from "../Components.tsx/navbar";import Footer from "../Components.tsx/footer";
+export default function Layout({cartCount}:{cartCount:number}){return <div className="Layout"><Navbar cartCount={cartCount}/><main className="main"><Outlet/></main><Footer/></div>}

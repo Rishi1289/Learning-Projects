@@ -1,23 +1,2 @@
-import { Link } from "react-router-dom";
-
-
-const RestaurantCard = (Props) => {
-  return (
-     <Link
-      to={`/RestaurantDetailspage/${Props.id}`}
-      className="RestCard"
-    >
-    <div>
-      <div
-        className="Img"
-      ></div>
-      <div>
-        <h2>{Props.name}</h2>
-        <p>{Props.tag}</p>
-      </div>
-    </div>
-    </Link>
-  )
-}
-
-export default RestaurantCard
+import {Link} from "react-router-dom";type Props={id:string;name:string;Image:string;tag?:string};
+export default function RestaurantCard({id,name,Image,tag}:Props){return <Link to={"/RestaurantDetailspage/"+id} className="RestCard"><img className="restaurant-card-image" src={Image} alt={name}/><div><h2>{name}</h2><p>{tag}</p></div></Link>}
