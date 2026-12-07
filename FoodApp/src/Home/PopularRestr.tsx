@@ -1,23 +1,4 @@
-
-import RestaurantCard from './RestaurantCard';
-import {restaurants} from "../Data/Fooditems";
-
-const PopularRestr = () => {
-  return (
-      <div className='Restaurants'>
-        
-        <div className="RestaurantCard">
-          {restaurants.map(function(restaurant){
-            
-            return <RestaurantCard name ={restaurant.name} Image={restaurant.Image} id={restaurant.id}/> ;
-
-          })}
-          
-          
-        </div>
-      
-    </div>
-  )
-}
-
-export default PopularRestr
+import {useEffect,useState} from "react";import RestaurantCard from "./RestaurantCard";import {getRestaurants,type Restaurant} from "../services/api";
+export default function PopularRestr(){const[data,setData]=useState<Restaurant[]>([]);const[error,setError]=useState("");useEffect(()=>{getRestaurants().then(setData).catch(()=>setError("Unable to load restaurants. Start the API server."));},[]);
+if(error)return <p className="api-message error">{error}</p>;if(!data.length)return <p className="api-message">Loading restaurants…</p>;
+return <div className="Restaurants"><div className="RestaurantCard">{data.map(r=><RestaurantCard key={r.id} id={r.id} name={r.name} Image={r.image} tag={r.specialty}/>)}</div></div>}

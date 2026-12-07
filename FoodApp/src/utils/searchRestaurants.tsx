@@ -1,19 +1,7 @@
-import { buildSearchableText } from "./searchHelpers";
-
-export function searchRestaurants(restaurants, query) {
-  const trimmed = query.trim().toLowerCase();
-
-  // If query is empty, return everything (or return [] — your choice)
-  if (!trimmed) return [];
-
-  // Split query into words for better matching
-  // "paneer burger" → ["paneer", "burger"]
-  const terms = trimmed.split(/\s+/).filter(Boolean);
-
-  return restaurants.filter((restaurant) => {
-    const searchable = buildSearchableText(restaurant);
-
-    // Every term must be present somewhere (AND logic)
-    return terms.every((term) => searchable.includes(term));
-  });
+import type {Restaurant} from "../services/api";
+import {buildSearchableText} from "./searchHelper";
+export function searchRestaurants(restaurants:Restaurant[],query:string):Restaurant[]{
+ const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ if(!terms.length)return [];
+ return restaurants.filter(restaurant=>{const searchable=buildSearchableText(restaurant);return terms.every(term=>searchable.includes(term));});
 }
